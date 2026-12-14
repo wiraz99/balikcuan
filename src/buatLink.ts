@@ -22,10 +22,19 @@ export async function buatLinkBaru(
   if (!settings.affiliateId) {
     // Pengaturan mungkin gagal dimuat saat halaman dibuka; ambil ulang
     // sekarang sebelum menyerah.
-    settings = await ambilSettings().catch(() => settings);
+    try {
+      settings = await ambilSettings();
+    } catch (e) {
+      const detail = e instanceof Error ? e.message : 'kesalahan tidak dikenal';
+      throw new Error(
+        `Pengaturan affiliate belum lengkap. Hubungi admin dulu ya. (${detail})`,
+      );
+    }
   }
   if (!settings.affiliateId) {
-    throw new Error('Pengaturan affiliate belum lengkap. Hubungi admin dulu ya.');
+    throw new Error(
+      'Pengaturan affiliate belum lengkap. Hubungi admin dulu ya. (affiliate_id kosong)',
+    );
   }
   const sejamLalu = Date.now() - 60 * 60 * 1000;
   const dibuatSejamIni = links.filter(
