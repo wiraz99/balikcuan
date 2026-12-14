@@ -188,9 +188,30 @@ export default function App() {
   useEffect(() => {
     if (layar !== 'app' || !session) return;
     setErrorMuat(null);
-    muatSemua(session).catch(() => {
-      setErrorMuat('Gagal memuat data. Periksa koneksi, lalu muat ulang halaman.');
-    });
+    let batal = false;
+    (async () => {
+      try {
+        await muatSemua(session);
+      } catch {
+        // Satu kali coba lagi: kegagalan sesaat (token refresh / jaringan)
+        // tidak perlu langsung jadi alert merah.
+        await new Promise((r) => setTimeout(r, 1500));
+        if (batal) return;
+        try {
+          await muatSemua(session);
+        } catch (e) {
+          if (batal) return;
+          const detail =
+            e instanceof Error ? e.message : 'kesalahan tidak dikenal';
+          setErrorMuat(
+            `Gagal memuat data. Periksa koneksi, lalu muat ulang halaman. (${detail})`,
+          );
+        }
+      }
+    })();
+    return () => {
+      batal = true;
+    };
   }, [layar, session?.user?.id, muatSemua]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const muatUlang = useCallback(async () => {
