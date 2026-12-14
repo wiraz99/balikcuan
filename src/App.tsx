@@ -12,9 +12,11 @@ import Pesanan from './pages/Pesanan';
 import Dompet from './pages/Dompet';
 import Pengaturan from './pages/Pengaturan';
 import Admin from './pages/Admin';
+import Landing from './pages/Landing';
 
 type Layar =
   | 'memuat'
+  | 'landing'
   | 'auth'
   | 'app'
   | 'callback-proses'
@@ -38,11 +40,12 @@ export default function App() {
   const [layar, setLayar] = useState<Layar>('memuat');
   const [pesanCallback, setPesanCallback] = useState('');
   const [session, setSession] = useState<Session | null>(null);
+  const [modeAuth, setModeAuth] = useState<'masuk' | 'daftar'>('daftar');
   const [profile, setProfile] = useState<Profile | null>(null);
   const [settings, setSettings] = useState<AppSettings>({
     affiliateId: '',
     userSharePercent: 80,
-    payoutThreshold: 50000,
+    payoutThreshold: 10000,
     rateLimitPerHour: 20,
   });
   const [links, setLinks] = useState<AffiliateLink[]>([]);
@@ -142,7 +145,7 @@ export default function App() {
     supabase.auth.getSession().then(({ data }) => {
       setSession(data.session);
       setLayar((prev) =>
-        prev === 'memuat' ? (data.session ? 'app' : 'auth') : prev,
+        prev === 'memuat' ? (data.session ? 'app' : 'landing') : prev,
       );
     });
     const { data: sub } = supabase.auth.onAuthStateChange((event, sess) => {
@@ -152,10 +155,10 @@ export default function App() {
       } else if (event === 'SIGNED_OUT') {
         setProfile(null);
         setModeAdmin(false);
-        setLayar('auth');
+        setLayar('landing');
       } else if (event === 'SIGNED_IN') {
         setLayar((prev) =>
-          prev === 'auth' || prev === 'memuat' ? 'app' : prev,
+          prev === 'auth' || prev === 'landing' || prev === 'memuat' ? 'app' : prev,
         );
       }
     });
@@ -299,8 +302,23 @@ export default function App() {
     );
   }
 
+  if (layar === 'landing' && !session) {
+    return (
+      <Landing
+        onDaftar={() => {
+          setModeAuth('daftar');
+          setLayar('auth');
+        }}
+        onMasuk={() => {
+          setModeAuth('masuk');
+          setLayar('auth');
+        }}
+      />
+    );
+  }
+
   if (layar === 'auth' || !session) {
-    return <Auth />;
+    return <Auth modeAwal={modeAuth} />;
   }
 
   if (!profile) {

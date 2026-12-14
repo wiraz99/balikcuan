@@ -297,7 +297,7 @@ export default function Admin({ ctx }: { ctx: Ctx }) {
     setError(null);
     const rows = [
       { key: 'affiliate_id', value: formSettings.affiliateId.trim() },
-      { key: 'payout_threshold', value: Number(formSettings.threshold) || 50000 },
+      { key: 'payout_threshold', value: Number(formSettings.threshold) || 10000 },
       { key: 'rate_limit_per_hour', value: Number(formSettings.rateLimit) || 20 },
       {
         key: 'user_share_percent',

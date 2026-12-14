@@ -57,7 +57,7 @@ export async function ambilSettings(): Promise<AppSettings> {
   };
   return {
     affiliateId: String(map.get('affiliate_id') ?? ''),
-    payoutThreshold: keAngka(map.get('payout_threshold'), 50000),
+    payoutThreshold: keAngka(map.get('payout_threshold'), 10000),
     rateLimitPerHour: keAngka(map.get('rate_limit_per_hour'), 20),
     userSharePercent: Math.min(100, Math.max(0, keAngka(map.get('user_share_percent'), 80))),
   };

@@ -32,8 +32,8 @@ function alamatHalamanIni(): string {
   return window.location.origin + window.location.pathname;
 }
 
-export default function Auth() {
-  const [mode, setMode] = useState<Mode>('masuk');
+export default function Auth({ modeAwal = 'masuk' }: { modeAwal?: Mode }) {
+  const [mode, setMode] = useState<Mode>(modeAwal);
   const [nama, setNama] = useState('');
   const [email, setEmail] = useState('');
   const [sandi, setSandi] = useState('');
