@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { supabase } from '../supabaseClient';
+import { PromoKomisi } from '../components/ui';
 
 type Mode = 'masuk' | 'daftar' | 'lupa';
 
@@ -93,6 +94,7 @@ export default function Auth() {
             Balik<span>Cuan</span>
           </div>
           <p className="lembut">Buat link Shopee, bagikan, komisinya balik ke kamu.</p>
+          <PromoKomisi persen={80} />
         </div>
         <section className="card">
           <h2>

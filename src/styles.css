@@ -262,3 +262,10 @@ details.lanjutan summary {
   cursor: pointer; font-weight: 600; color: var(--teks-lembut);
   padding: 10px 0; min-height: 44px; display: flex; align-items: center;
 }
+
+.promo-komisi {
+  background: linear-gradient(135deg, #ee4d2d, #ff7337);
+  color: #fff; font-weight: 800; font-size: 15px; line-height: 1.45;
+  border-radius: var(--radius); padding: 14px 16px; margin-bottom: 16px;
+  box-shadow: 0 6px 16px rgba(238, 77, 45, 0.28);
+}

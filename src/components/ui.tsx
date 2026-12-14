@@ -105,3 +105,11 @@ export function ProgressPenarikan({ sekarang, target }: { sekarang: number; targ
     </div>
   );
 }
+
+export function PromoKomisi({ persen }: { persen: number }) {
+  return (
+    <div className="promo-komisi">
+      🔥 {persen}% komisi Shopee langsung jadi milikmu — tanpa ribet urus pajak &amp; rekening!
+    </div>
+  );
+}

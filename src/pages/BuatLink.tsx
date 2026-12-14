@@ -3,7 +3,7 @@ import type { Ctx } from '../context';
 import type { AffiliateLink } from '../types';
 import { buatLinkBaru } from '../buatLink';
 import { LINK_TYPE_LABEL, parseUrlShopee, deteksiTipeLink } from '../utils';
-import { Card, TombolBuka, TombolSalin } from '../components/ui';
+import { Card, PromoKomisi, TombolBuka, TombolSalin } from '../components/ui';
 import LinkRow from '../components/LinkRow';
 
 export default function BuatLink({ ctx }: { ctx: Ctx }) {
@@ -40,6 +40,7 @@ export default function BuatLink({ ctx }: { ctx: Ctx }) {
       <p className="lembut">
         Tempel link produk, toko, atau campaign Shopee. Jenisnya kami kenali otomatis.
       </p>
+      <PromoKomisi persen={settings.userSharePercent} />
 
       <Card>
         <form onSubmit={kirim}>
@@ -104,7 +105,14 @@ export default function BuatLink({ ctx }: { ctx: Ctx }) {
             Belum ada link. Link yang kamu buat akan muncul di sini.
           </p>
         ) : (
-          links.map((l) => <LinkRow key={l.id} link={l} toast={ctx.toast} />)
+          links.map((l) => (
+            <LinkRow
+              key={l.id}
+              link={l}
+              toast={ctx.toast}
+              userSharePercent={settings.userSharePercent}
+            />
+          ))
         )}
       </Card>
     </>

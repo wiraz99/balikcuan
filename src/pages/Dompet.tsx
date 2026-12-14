@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import type { Ctx } from '../context';
 import { supabase } from '../supabaseClient';
 import { formatRp, formatTanggal, samarkanNomor } from '../utils';
-import { Card, PayoutBadge, ProgressPenarikan } from '../components/ui';
+import { Card, PayoutBadge, ProgressPenarikan, PromoKomisi } from '../components/ui';
 
 export default function Dompet({ ctx }: { ctx: Ctx }) {
   const { profile, settings, wallet, payouts } = ctx;
@@ -52,10 +52,8 @@ export default function Dompet({ ctx }: { ctx: Ctx }) {
   return (
     <>
       <h1>Dompet</h1>
-      <p className="lembut">
-        Komisi kamu, dari estimasi sampai bisa ditarik. Kamu menerima{' '}
-        {settings.userSharePercent}% dari komisi Shopee, sisanya fee platform.
-      </p>
+      <p className="lembut">Komisi kamu, dari estimasi sampai bisa ditarik.</p>
+      <PromoKomisi persen={settings.userSharePercent} />
 
       <div className="angka-grid">
         <div className="angka-kartu">

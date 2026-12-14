@@ -3,7 +3,7 @@ import type { Ctx } from '../context';
 import type { AffiliateLink } from '../types';
 import { buatLinkBaru } from '../buatLink';
 import { formatRp } from '../utils';
-import { Card, ProgressPenarikan, TombolBuka, TombolSalin } from '../components/ui';
+import { Card, ProgressPenarikan, PromoKomisi, TombolBuka, TombolSalin } from '../components/ui';
 import LinkRow from '../components/LinkRow';
 
 export default function Beranda({ ctx }: { ctx: Ctx }) {
@@ -37,6 +37,7 @@ export default function Beranda({ ctx }: { ctx: Ctx }) {
     <>
       <h1>Halo{profile.display_name ? `, ${profile.display_name}` : ''} 👋</h1>
       <p className="lembut">Tempel link Shopee, bagikan, komisinya balik ke kamu.</p>
+      <PromoKomisi persen={settings.userSharePercent} />
 
       {rekeningBelumLengkap && (
         <button type="button" className="banner" onClick={() => ctx.setTab('pengaturan')}>
@@ -111,7 +112,16 @@ export default function Beranda({ ctx }: { ctx: Ctx }) {
             Belum ada link. Buat link pertamamu di atas, lalu bagikan ke teman atau media sosial.
           </p>
         ) : (
-          links.slice(0, 3).map((l) => <LinkRow key={l.id} link={l} toast={ctx.toast} />)
+          links
+            .slice(0, 3)
+            .map((l) => (
+              <LinkRow
+                key={l.id}
+                link={l}
+                toast={ctx.toast}
+                userSharePercent={settings.userSharePercent}
+              />
+            ))
         )}
       </Card>
     </>
