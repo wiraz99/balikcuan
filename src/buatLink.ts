@@ -1,4 +1,5 @@
 import { supabase } from './supabaseClient';
+import { ambilSettings } from './data';
 import type { AffiliateLink, AppSettings, Profile } from './types';
 import { buatLinkAffiliate, deteksiTipeLink, namaDariUrl, parseUrlShopee } from './utils';
 
@@ -17,6 +18,11 @@ export async function buatLinkBaru(
   const u = parseUrlShopee(rawUrl);
   if (!u) {
     throw new Error('Link-nya bukan link Shopee. Tempel link dari aplikasi/web Shopee ya.');
+  }
+  if (!settings.affiliateId) {
+    // Pengaturan mungkin gagal dimuat saat halaman dibuka; ambil ulang
+    // sekarang sebelum menyerah.
+    settings = await ambilSettings().catch(() => settings);
   }
   if (!settings.affiliateId) {
     throw new Error('Pengaturan affiliate belum lengkap. Hubungi admin dulu ya.');
