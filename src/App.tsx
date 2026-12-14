@@ -165,16 +165,24 @@ export default function App() {
   const muatSemua = useCallback(async (sess: Session) => {
     const profil = await ambilAtauBuatProfil(sess.user);
     setProfile(profil);
-    const [st, lk, cv, py] = await Promise.all([
+    // allSettled: satu request yang tersendat tidak menggagalkan semuanya.
+    const [st, lk, cv, py] = await Promise.allSettled([
       ambilSettings(),
       ambilLinks(profil.id),
       ambilConversions(profil.id),
       ambilPayouts(profil.id),
     ]);
-    setSettings(st);
-    setLinks(lk);
-    setConversions(cv);
-    setPayouts(py);
+    if (st.status === 'fulfilled') setSettings(st.value);
+    if (lk.status === 'fulfilled') setLinks(lk.value);
+    if (cv.status === 'fulfilled') setConversions(cv.value);
+    if (py.status === 'fulfilled') setPayouts(py.value);
+    const gagal = [st, lk, cv, py].filter((r) => r.status === 'rejected');
+    if (gagal.length === 4) {
+      throw (gagal[0] as PromiseRejectedResult).reason;
+    }
+    if (gagal.length > 0) {
+      console.warn('Sebagian data gagal dimuat:', gagal);
+    }
   }, []);
 
   useEffect(() => {
