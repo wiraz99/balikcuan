@@ -3,7 +3,7 @@ import type { Ctx } from '../context';
 import type { AffiliateLink } from '../types';
 import { buatLinkBaru } from '../buatLink';
 import { LINK_TYPE_LABEL, parseUrlShopee, deteksiTipeLink } from '../utils';
-import { Card, TombolSalin } from '../components/ui';
+import { Card, TombolBuka, TombolSalin } from '../components/ui';
 import LinkRow from '../components/LinkRow';
 
 export default function BuatLink({ ctx }: { ctx: Ctx }) {
@@ -85,7 +85,10 @@ export default function BuatLink({ ctx }: { ctx: Ctx }) {
           <div style={{ marginTop: 16 }}>
             <p className="tebal">Link kamu jadi 🎉</p>
             <div className="hasil-link">{hasil.generated_url}</div>
-            <TombolSalin teks={hasil.generated_url} label="Salin Link" besar toast={ctx.toast} />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <TombolBuka url={hasil.generated_url} label="Buka Link" />
+              <TombolSalin teks={hasil.generated_url} label="Salin Link" besar toast={ctx.toast} />
+            </div>
             <p className="caption" style={{ marginTop: 10, marginBottom: 0 }}>
               Bagikan link ini. Kalau ada yang belanja lewat link ini, komisinya tercatat atas
               namamu.

@@ -3,7 +3,7 @@ import type { Ctx } from '../context';
 import type { AffiliateLink } from '../types';
 import { buatLinkBaru } from '../buatLink';
 import { formatRp } from '../utils';
-import { Card, ProgressPenarikan, TombolSalin } from '../components/ui';
+import { Card, ProgressPenarikan, TombolBuka, TombolSalin } from '../components/ui';
 import LinkRow from '../components/LinkRow';
 
 export default function Beranda({ ctx }: { ctx: Ctx }) {
@@ -66,7 +66,10 @@ export default function Beranda({ ctx }: { ctx: Ctx }) {
           <div style={{ marginTop: 16 }}>
             <p className="tebal">Link kamu jadi 🎉</p>
             <div className="hasil-link">{hasil.generated_url}</div>
-            <TombolSalin teks={hasil.generated_url} label="Salin Link" besar toast={ctx.toast} />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <TombolBuka url={hasil.generated_url} label="Buka Link" />
+              <TombolSalin teks={hasil.generated_url} label="Salin Link" besar toast={ctx.toast} />
+            </div>
           </div>
         )}
       </Card>

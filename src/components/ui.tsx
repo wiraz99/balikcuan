@@ -43,7 +43,7 @@ export function TombolSalin({
   return (
     <button
       type="button"
-      className={besar ? 'btn btn-primary btn-block' : 'btn btn-outline btn-small'}
+      className={besar ? 'btn btn-outline btn-block' : 'btn btn-outline btn-small'}
       onClick={async () => {
         const ok = await salinTeks(teks);
         if (ok) {
@@ -57,6 +57,20 @@ export function TombolSalin({
     >
       {tersalin ? 'Tersalin ✓' : label}
     </button>
+  );
+}
+
+export function TombolBuka({ url, label = 'Buka Link' }: { url: string; label?: string }) {
+  return (
+    <a
+      className="btn btn-hijau btn-block"
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      style={{ textDecoration: 'none' }}
+    >
+      {label}
+    </a>
   );
 }
 
