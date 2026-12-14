@@ -29,7 +29,7 @@ function masukFilter(c: Conversion, f: Filter): boolean {
 
 const TAHAPAN: OrderStatus[] = ['Dipesan', 'Menunggu Validasi', 'Tervalidasi', 'Siap Dicairkan'];
 
-function DetailOrder({ c }: { c: Conversion }) {
+function DetailOrder({ c, userSharePercent }: { c: Conversion; userSharePercent: number }) {
   const estimasi = estimasiTanggalCair(c);
   const posisi = TAHAPAN.indexOf(c.order_status);
   return (
@@ -38,7 +38,8 @@ function DetailOrder({ c }: { c: Conversion }) {
         Order {c.order_id}
         {c.shop_name ? ` · ${c.shop_name}` : ''} · {formatTanggalJam(c.order_time)}
         <br />
-        Nilai belanja {formatRp(c.purchase_value)} · Komisi {formatRp(c.order_commission)}
+        Nilai belanja {formatRp(c.purchase_value)} · Komisi kamu{' '}
+        {formatRp(Number(c.order_commission ?? 0) * (userSharePercent / 100))}
       </div>
       {c.order_status === 'Gugur' ? (
         <p className="lembut">
@@ -204,12 +205,15 @@ export default function Pesanan({ ctx }: { ctx: Ctx }) {
                     {c.product_name || 'Pesanan Shopee'}
                   </span>
                   <span className="baris-sub" style={{ display: 'block' }}>
-                    {formatTanggal(c.order_time)} · Komisi {formatRp(c.order_commission)}
+                    {formatTanggal(c.order_time)} · Komisi kamu{' '}
+                    {formatRp(Number(c.order_commission ?? 0) * (ctx.settings.userSharePercent / 100))}
                   </span>
                 </span>
                 <StatusBadge status={c.order_status} />
               </button>
-              {terbuka === c.order_id && <DetailOrder c={c} />}
+              {terbuka === c.order_id && (
+                  <DetailOrder c={c} userSharePercent={ctx.settings.userSharePercent} />
+                )}
             </div>
           ))
         )}

@@ -41,6 +41,7 @@ export default function App() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [settings, setSettings] = useState<AppSettings>({
     affiliateId: '',
+    userSharePercent: 80,
     payoutThreshold: 50000,
     rateLimitPerHour: 20,
   });
@@ -219,7 +220,10 @@ export default function App() {
     await muatSemua(session);
   }, [session, muatSemua]);
 
-  const wallet = useMemo(() => hitungDompet(conversions, payouts), [conversions, payouts]);
+  const wallet = useMemo(
+    () => hitungDompet(conversions, payouts, settings.userSharePercent),
+    [conversions, payouts, settings.userSharePercent],
+  );
 
   // ---------- Layar khusus ----------
   if (layar === 'callback-proses') {

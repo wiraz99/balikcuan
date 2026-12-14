@@ -52,7 +52,10 @@ export default function Dompet({ ctx }: { ctx: Ctx }) {
   return (
     <>
       <h1>Dompet</h1>
-      <p className="lembut">Komisi kamu, dari estimasi sampai bisa ditarik.</p>
+      <p className="lembut">
+        Komisi kamu, dari estimasi sampai bisa ditarik. Kamu menerima{' '}
+        {settings.userSharePercent}% dari komisi Shopee, sisanya fee platform.
+      </p>
 
       <div className="angka-grid">
         <div className="angka-kartu">

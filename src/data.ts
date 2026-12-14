@@ -47,7 +47,7 @@ export async function ambilSettings(): Promise<AppSettings> {
   const { data, error } = await supabase
     .from('settings')
     .select('key, value')
-    .in('key', ['affiliate_id', 'payout_threshold', 'rate_limit_per_hour']);
+    .in('key', ['affiliate_id', 'payout_threshold', 'rate_limit_per_hour', 'user_share_percent']);
   if (error) throw error;
   const map = new Map<string, unknown>();
   for (const row of data ?? []) map.set(row.key, row.value);
@@ -59,6 +59,7 @@ export async function ambilSettings(): Promise<AppSettings> {
     affiliateId: String(map.get('affiliate_id') ?? ''),
     payoutThreshold: keAngka(map.get('payout_threshold'), 50000),
     rateLimitPerHour: keAngka(map.get('rate_limit_per_hour'), 20),
+    userSharePercent: Math.min(100, Math.max(0, keAngka(map.get('user_share_percent'), 80))),
   };
 }
 

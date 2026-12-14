@@ -46,13 +46,19 @@ export const STATUS_LABEL: Record<OrderStatus, string> = {
   Gugur: 'Dibatalkan',
 };
 
-export function hitungDompet(conversions: Conversion[], payouts: Payout[]): Wallet {
+export function hitungDompet(
+  conversions: Conversion[],
+  payouts: Payout[],
+  userSharePercent = 80,
+): Wallet {
+  const faktor = Math.min(100, Math.max(0, userSharePercent)) / 100;
   let estimasi = 0;
   let tervalidasi = 0;
   let siap = 0;
   let totalOrder = 0;
   for (const c of conversions) {
-    const komisi = Number(c.order_commission ?? 0);
+    // Jatah user dari komisi Shopee (sisanya fee platform).
+    const komisi = Number(c.order_commission ?? 0) * faktor;
     if (c.order_status === 'Dipesan' || c.order_status === 'Menunggu Validasi') {
       estimasi += komisi;
       totalOrder += 1;

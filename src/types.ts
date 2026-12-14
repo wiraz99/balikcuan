@@ -91,6 +91,7 @@ export interface AppSettings {
   affiliateId: string;
   payoutThreshold: number;
   rateLimitPerHour: number;
+  userSharePercent: number;
 }
 
 export interface Wallet {

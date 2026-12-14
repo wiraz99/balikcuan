@@ -43,6 +43,7 @@ export default function Admin({ ctx }: { ctx: Ctx }) {
     affiliateId: ctx.settings.affiliateId,
     threshold: String(ctx.settings.payoutThreshold),
     rateLimit: String(ctx.settings.rateLimitPerHour),
+    userShare: String(ctx.settings.userSharePercent),
   });
 
   const muat = useCallback(async () => {
@@ -298,6 +299,10 @@ export default function Admin({ ctx }: { ctx: Ctx }) {
       { key: 'affiliate_id', value: formSettings.affiliateId.trim() },
       { key: 'payout_threshold', value: Number(formSettings.threshold) || 50000 },
       { key: 'rate_limit_per_hour', value: Number(formSettings.rateLimit) || 20 },
+      {
+        key: 'user_share_percent',
+        value: Math.min(100, Math.max(0, Number(formSettings.userShare) || 80)),
+      },
     ];
     const { error } = await supabase.from('settings').upsert(rows, { onConflict: 'key' });
     setSibuk(false);
@@ -587,6 +592,16 @@ export default function Admin({ ctx }: { ctx: Ctx }) {
               type="number"
               value={formSettings.threshold}
               onChange={(e) => setFormSettings({ ...formSettings, threshold: e.target.value })}
+            />
+          </label>
+          <label className="field">
+            <span>Jatah user dari komisi (%)</span>
+            <input
+              type="number"
+              min={0}
+              max={100}
+              value={formSettings.userShare}
+              onChange={(e) => setFormSettings({ ...formSettings, userShare: e.target.value })}
             />
           </label>
           <label className="field">
