@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { LOGO_BALIKCUAN } from '../logo';
 import { supabase } from '../supabaseClient';
 import { PromoKomisi } from '../components/ui';
 
@@ -38,6 +39,7 @@ export default function Auth({ modeAwal = 'masuk' }: { modeAwal?: Mode }) {
   const [email, setEmail] = useState('');
   const [sandi, setSandi] = useState('');
   const [sibuk, setSibuk] = useState(false);
+  const [setuju, setSetuju] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sukses, setSukses] = useState<string | null>(null);
 
@@ -49,6 +51,7 @@ export default function Auth({ modeAwal = 'masuk' }: { modeAwal?: Mode }) {
 
   async function kirim(e: FormEvent) {
     e.preventDefault();
+    if (mode === 'daftar' && !setuju) { setError('Centang dulu persetujuan Syarat & Ketentuan dan Kebijakan Privasi ya.'); return; }
     setError(null);
     setSukses(null);
     setSibuk(true);
@@ -91,7 +94,7 @@ export default function Auth({ modeAwal = 'masuk' }: { modeAwal?: Mode }) {
       <div className="auth-kartu">
         <div className="auth-logo">
           <div className="logo">
-            Balik<span>Cuan</span>
+            <img src={LOGO_BALIKCUAN} alt="" className="logo-img" />Balik<span>Cuan</span>
           </div>
           <p className="lembut">Buat link Shopee, bagikan, komisinya balik ke kamu.</p>
           <PromoKomisi persen={80} />
@@ -143,7 +146,18 @@ export default function Auth({ modeAwal = 'masuk' }: { modeAwal?: Mode }) {
                 />
               </label>
             )}
-            <button type="submit" className="btn btn-primary btn-block" disabled={sibuk}>
+            {mode === 'daftar' && (
+              <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', margin: '4px 0 14px', fontSize: 14, lineHeight: 1.5, cursor: 'pointer' }}>
+                <input
+                  type="checkbox"
+                  checked={setuju}
+                  onChange={(e) => setSetuju(e.target.checked)}
+                  style={{ width: 20, height: 20, marginTop: 1, accentColor: '#ee4d2d', flexShrink: 0 }}
+                />
+                <span>Saya menyetujui <a href="/syarat" target="_blank" rel="noreferrer">Syarat &amp; Ketentuan</a> dan <a href="/privasi" target="_blank" rel="noreferrer">Kebijakan Privasi</a> BalikCuan.</span>
+              </label>
+            )}
+            <button type="submit" className="btn btn-primary btn-block" disabled={sibuk || (mode === 'daftar' && !setuju)}>
               {sibuk
                 ? 'Memproses…'
                 : mode === 'masuk'
