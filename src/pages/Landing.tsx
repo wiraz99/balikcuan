@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { LOGO_BALIKCUAN } from '../logo';
 
 interface Props {
   onDaftar: () => void;
@@ -36,7 +37,7 @@ export default function Landing({ onDaftar, onMasuk }: Props) {
 <div className="landing" ref={akar}>
   <header className="landing-nav">
     <div className="logo">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#ee4d2d"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="#ffd9cc" strokeWidth="2" strokeDasharray="3 3"/><path d="M11 17l4 4 7-9" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/></svg>
+      <img src={LOGO_BALIKCUAN} alt="Logo BalikCuan" className="logo-img" />
       <div>Balik<span>Cuan</span></div>
     </div>
     <div className="landing-nav-aksi">
@@ -135,8 +136,8 @@ export default function Landing({ onDaftar, onMasuk }: Props) {
   </section>
 
   <section className="landing-seksi">
-    <div className="judul muncul"><h2>Semudah 1-2-3, Langsung Cuan</h2><span className="garis-hijau"></span></div>
-    <div className="landing-grid-3">
+    <div className="judul muncul"><h2>Semudah 1-2-3-4, Langsung Cuan</h2><span className="garis-hijau"></span></div>
+    <div className="landing-grid-4">
       <article className="landing-kartu langkah muncul" style={{ '--d': '0ms' } as React.CSSProperties}>
         <div className="nomor">1</div>
         <div className="ilus" aria-hidden="true">
@@ -155,6 +156,19 @@ export default function Landing({ onDaftar, onMasuk }: Props) {
         <div className="nomor">2</div>
         <div className="ilus" aria-hidden="true">
           <svg viewBox="0 0 200 112">
+            <path d="M62 34h76l-8 58a10 10 0 0 1-10 9H80a10 10 0 0 1-10-9z" fill="#ee4d2d"/>
+            <path d="M82 34v-6a18 18 0 0 1 36 0v6" fill="none" stroke="#067647" strokeWidth="6" strokeLinecap="round"/>
+            <circle cx="86" cy="58" r="5" fill="#fff"/><circle cx="114" cy="58" r="5" fill="#fff"/>
+            <path d="M86 58v14a14 14 0 0 0 28 0V58" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round"/>
+            <g className="melayang"><circle cx="152" cy="30" r="15" fill="#ffd166" stroke="#f4a100" strokeWidth="3"/><text x="152" y="36" textAnchor="middle" fontSize="13" fontWeight="800" fill="#b97a00">Rp</text></g>
+          </svg>
+        </div>
+        <h3>Gunakan link untuk belanja</h3><p>Buka link-nya, lalu belanja seperti biasa. Cek balikcuan.my.id secara berkala — data cashback/kembalianmu akan tertera di akun kamu.</p>
+      </article>
+      <article className="landing-kartu langkah muncul" style={{ '--d': '240ms' } as React.CSSProperties}>
+        <div className="nomor">3</div>
+        <div className="ilus" aria-hidden="true">
+          <svg viewBox="0 0 200 112">
             <rect x="16" y="22" width="92" height="30" rx="15" fill="#25d366"/><path d="M30 52l-4 12 12-6z" fill="#25d366"/>
             <rect x="30" y="33" width="44" height="7" rx="3.5" fill="#fff"/><rect x="30" y="43" width="28" height="5" rx="2.5" fill="#fff" opacity=".7"/>
             <rect x="92" y="64" width="92" height="30" rx="15" fill="#ee4d2d"/><path d="M170 94l4 12-12-6z" fill="#ee4d2d"/>
@@ -162,10 +176,10 @@ export default function Landing({ onDaftar, onMasuk }: Props) {
             <g className="melayang"><path d="M150 14l30 10-30 10 6-10z" fill="#e5383b"/><path d="M156 24l24 0" stroke="#fff" strokeWidth="2"/></g>
           </svg>
         </div>
-        <h3>Bagikan ke mana saja</h3><p>WhatsApp, TikTok, Instagram, grup keluarga. Setiap klik dan order tercatat otomatis atas namamu.</p>
+        <h3>Pengen lebih untung?</h3><p>Sebarkan link yang sudah kamu buat, share ke teman-teman di media sosial kamu. Dapatkan keuntungan lebih besar setiap kali orang belanja dari link buatanmu!</p>
       </article>
-      <article className="landing-kartu langkah muncul" style={{ '--d': '240ms' } as React.CSSProperties}>
-        <div className="nomor">3</div>
+      <article className="landing-kartu langkah muncul" style={{ '--d': '360ms' } as React.CSSProperties}>
+        <div className="nomor">4</div>
         <div className="ilus" aria-hidden="true">
           <svg viewBox="0 0 200 112">
             <rect x="34" y="34" width="132" height="68" rx="16" fill="#e5383b"/>
@@ -242,7 +256,7 @@ export default function Landing({ onDaftar, onMasuk }: Props) {
   </section>
 
   <footer className="landing-footer">
-    <div className="logo">Balik<span>Cuan</span></div>
+    <div className="logo"><img src={LOGO_BALIKCUAN} alt="" className="logo-img" />Balik<span>Cuan</span></div>
     <p>BalikCuan adalah platform berbagi komisi affiliate. Komisi final mengikuti validasi Shopee; data diperbarui 1x sehari pukul 08.00 WIB.</p>
   </footer>
 </div>

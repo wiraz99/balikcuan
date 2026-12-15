@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { LOGO_BALIKCUAN } from './logo';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from './supabaseClient';
 import type { Ctx, Tab } from './context';
@@ -234,7 +235,7 @@ export default function App() {
       <div className="auth-wrap">
         <div className="auth-kartu tengah">
           <div className="logo" style={{ fontSize: 30, marginBottom: 14 }}>
-            Balik<span>Cuan</span>
+            <img src={LOGO_BALIKCUAN} alt="" className="logo-img" />Balik<span>Cuan</span>
           </div>
           <p className="tebal" style={{ fontSize: 17 }}>Memproses konfirmasi email…</p>
           <p className="lembut">Sebentar ya, jangan tutup halaman ini.</p>
@@ -294,7 +295,7 @@ export default function App() {
       <div className="auth-wrap">
         <div className="auth-kartu tengah">
           <div className="logo" style={{ fontSize: 30, marginBottom: 10 }}>
-            Balik<span>Cuan</span>
+            <img src={LOGO_BALIKCUAN} alt="" className="logo-img" />Balik<span>Cuan</span>
           </div>
           <p className="lembut">Memuat…</p>
         </div>
@@ -326,7 +327,7 @@ export default function App() {
       <div className="auth-wrap">
         <div className="auth-kartu tengah">
           <div className="logo" style={{ fontSize: 30, marginBottom: 10 }}>
-            Balik<span>Cuan</span>
+            <img src={LOGO_BALIKCUAN} alt="" className="logo-img" />Balik<span>Cuan</span>
           </div>
           {errorMuat ? (
             <>
@@ -361,7 +362,7 @@ export default function App() {
       <header className="topbar">
         <div className="topbar-isi">
           <div className="logo">
-            Balik<span>Cuan</span>
+            <img src={LOGO_BALIKCUAN} alt="" className="logo-img" />Balik<span>Cuan</span>
           </div>
           <div className="profil-menu">
             <button
@@ -488,7 +489,7 @@ function FormKataSandiBaru({ selesai }: { selesai: () => void }) {
       <div className="auth-kartu">
         <div className="auth-logo">
           <div className="logo">
-            Balik<span>Cuan</span>
+            <img src={LOGO_BALIKCUAN} alt="" className="logo-img" />Balik<span>Cuan</span>
           </div>
         </div>
         <section className="card">
