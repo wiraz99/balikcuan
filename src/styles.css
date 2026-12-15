@@ -289,10 +289,10 @@ details.lanjutan summary {
   .landing-nav-aksi { display: flex; gap: 10px; }
   .landing .btn { min-height: 48px; padding: 12px 22px; border-radius: 14px; cursor: pointer; font: inherit; font-weight: 700; border: 1px solid transparent; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-size: 15px; transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s; }
   .landing .btn:hover { transform: translateY(-2px); }
-  .btn-primary { background: var(--oren); color: #fff; box-shadow: 0 6px 16px rgba(238,77,45,.28); }
-  .btn-outline { background: #fff; border-color: var(--garis); color: var(--tinta); }
-  .btn-outline:hover { border-color: var(--hijau); }
-  .btn-besar { font-size: 18px; padding: 16px 34px; border-radius: 999px; min-height: 58px; }
+  .landing .btn-primary { background: var(--oren); color: #fff; box-shadow: 0 6px 16px rgba(238,77,45,.28); }
+  .landing .btn-outline { background: #fff; border-color: var(--garis); color: var(--tinta); }
+  .landing .btn-outline:hover { border-color: var(--hijau); }
+  .landing .btn-besar { font-size: 18px; padding: 16px 34px; border-radius: 999px; min-height: 58px; }
 
   /* HERO */
   .landing-hero { position: relative; border-radius: 28px; overflow: hidden; color: #fff; padding: 56px clamp(22px, 5vw, 56px) 40px; background: linear-gradient(135deg, #ee4d2d, #ff7337 58%, #ff9a3d); background-size: 200% 200%; animation: gradien 12s ease infinite; }
