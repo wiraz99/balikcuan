@@ -410,3 +410,6 @@ details.lanjutan summary {
   .landing-duo-kartu:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(18,183,106,.16); }
   .landing-duo-kartu h3 { margin: 12px 0 10px; font-size: 21px; letter-spacing: -.01em; }
   .landing-duo-kartu p { margin: 0; line-height: 1.65; color: var(--abu, #4b5563); }
+
+.legal-isi h3 { margin: 20px 0 6px; font-size: 16px; }
+.legal-isi p { margin: 0 0 10px; line-height: 1.65; color: #344054; }

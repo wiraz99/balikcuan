@@ -257,7 +257,8 @@ export default function Landing({ onDaftar, onMasuk }: Props) {
 
   <footer className="landing-footer">
     <div className="logo"><img src={LOGO_BALIKCUAN} alt="" className="logo-img" />Balik<span>Cuan</span></div>
-    <p>BalikCuan adalah platform berbagi komisi affiliate. Komisi final mengikuti validasi Shopee; data diperbarui 1x sehari pukul 08.00 WIB.</p>
+    <p>BalikCuan adalah platform berbagi komisi affiliate independen, bukan bagian dari Shopee. Komisi final mengikuti validasi Shopee; data diperbarui 1x sehari pukul 08.00 WIB.</p>
+    <p><a href="/syarat">Syarat &amp; Ketentuan</a> · <a href="/privasi">Kebijakan Privasi</a></p>
   </footer>
 </div>
   );

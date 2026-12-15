@@ -14,6 +14,7 @@ import Dompet from './pages/Dompet';
 import Pengaturan from './pages/Pengaturan';
 import Admin from './pages/Admin';
 import Landing from './pages/Landing';
+import { Syarat, Privasi } from './pages/Legal';
 
 type Layar =
   | 'memuat'
@@ -38,6 +39,8 @@ function bersihkanUrl() {
 }
 
 export default function App() {
+  if (window.location.pathname === '/syarat') return <Syarat />;
+  if (window.location.pathname === '/privasi') return <Privasi />;
   const [layar, setLayar] = useState<Layar>('memuat');
   const [pesanCallback, setPesanCallback] = useState('');
   const [session, setSession] = useState<Session | null>(null);
