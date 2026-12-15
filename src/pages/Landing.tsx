@@ -49,8 +49,8 @@ export default function Landing({ onDaftar, onMasuk }: Props) {
     <div className="hero-grid">
       <div>
         <p className="landing-badge masuk" style={{ '--i': 0 } as React.CSSProperties}><i></i>80% komisi Shopee jadi milikmu</p>
-        <h1 className="masuk" style={{ '--i': 1 } as React.CSSProperties}>Bagikan Link Shopee, <span className="landing-sorot">Komisinya Balik</span> ke Kamu</h1>
-        <p className="landing-sub masuk" style={{ '--i': 2 } as React.CSSProperties}><strong>Belanja sendiri dapat kembalian, dibagikan dapat keuntungan.</strong> Tanpa daftar Shopee Affiliate, tanpa ribet pajak &amp; NPWP — terima 80% komisinya, tarik mulai <strong>Rp10.000</strong> saja.</p>
+        <h1 className="masuk" style={{ '--i': 1 } as React.CSSProperties}>Belanja Sendiri Dapat <span className="landing-sorot">Kembalian</span>, Dibagiin Dapat <span className="landing-sorot">Keuntungan</span></h1>
+        <p className="landing-sub masuk" style={{ '--i': 2 } as React.CSSProperties}>Belanja pakai link dari BalikCuan, kamu dapat <strong>cashback yang bisa ditabung</strong>. Mau keuntungan lebih? Share saja link-nya ke temanmu. Tanpa ribet daftar affiliate, pajak &amp; NPWP — cukup belanja, terima komisi <strong>80%</strong>, bisa ditarik mulai <strong>Rp10 ribuan</strong> saja.</p>
         <div className="masuk" style={{ '--i': 3 } as React.CSSProperties}>
           <button type="button" className="btn btn-primary btn-besar denyut" onClick={onDaftar}>🚀 Daftar Gratis Sekarang</button>
           <p className="landing-cta-catatan">Gratis selamanya · Tanpa modal · 1 menit jadi</p>
