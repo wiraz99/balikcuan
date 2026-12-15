@@ -50,7 +50,7 @@ export default function Landing({ onDaftar, onMasuk }: Props) {
       <div>
         <p className="landing-badge masuk" style={{ '--i': 0 } as React.CSSProperties}><i></i>80% komisi Shopee jadi milikmu</p>
         <h1 className="masuk" style={{ '--i': 1 } as React.CSSProperties}>Bagikan Link Shopee, <span className="landing-sorot">Komisinya Balik</span> ke Kamu</h1>
-        <p className="landing-sub masuk" style={{ '--i': 2 } as React.CSSProperties}>Tanpa daftar Shopee Affiliate. Tanpa ribet pajak &amp; NPWP. Tempel link, bagikan, dan terima 80% komisinya. Tarik mulai <strong>Rp10.000</strong> saja.</p>
+        <p className="landing-sub masuk" style={{ '--i': 2 } as React.CSSProperties}><strong>Belanja sendiri dapat kembalian, dibagikan dapat keuntungan.</strong> Tanpa daftar Shopee Affiliate, tanpa ribet pajak &amp; NPWP — terima 80% komisinya, tarik mulai <strong>Rp10.000</strong> saja.</p>
         <div className="masuk" style={{ '--i': 3 } as React.CSSProperties}>
           <button type="button" className="btn btn-primary btn-besar denyut" onClick={onDaftar}>🚀 Daftar Gratis Sekarang</button>
           <p className="landing-cta-catatan">Gratis selamanya · Tanpa modal · 1 menit jadi</p>
@@ -111,6 +111,27 @@ export default function Landing({ onDaftar, onMasuk }: Props) {
       <div><strong>Rp10rb</strong><span>minimal penarikan</span></div>
       <div><strong data-hitung="0" data-awalan="Rp">Rp0</strong><span>biaya daftar</span></div>
     </div>
+  </section>
+
+  <section className="landing-duo">
+    <article className="landing-duo-kartu muncul">
+      <div className="ikon">🛒</div>
+      <h3>Belanja Sendiri, Dapat Kembalian</h3>
+      <p>
+        Mau belanja di Shopee? Buat link-nya dulu di BalikCuan, lalu checkout lewat link itu.
+        Komisi referral yang masuk kami bagi: <strong>80% balik ke dompetmu</strong> sebagai
+        kembalian belanja.
+      </p>
+    </article>
+    <article className="landing-duo-kartu muncul">
+      <div className="ikon o">📣</div>
+      <h3>Dibagikan, Dapat Keuntungan</h3>
+      <p>
+        Sebarkan link-mu ke teman, keluarga, dan followers. Setiap belanjaan mereka tercatat
+        atas ID-mu, dan <strong>80% komisinya jadi keuntunganmu</strong> — makin luas
+        dibagikan, makin besar yang balik.
+      </p>
+    </article>
   </section>
 
   <section className="landing-seksi">

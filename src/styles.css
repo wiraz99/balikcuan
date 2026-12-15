@@ -395,3 +395,15 @@ details.lanjutan summary {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .muncul, .masuk { opacity: 1; transform: none; }
   }
+
+  .landing-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 26px; }
+  @media (max-width: 820px) { .landing-duo { grid-template-columns: 1fr; } }
+  .landing-duo-kartu {
+    background: var(--hijau-muda, #e7f8ef); border: 2px solid #bfe9d2;
+    border-radius: 22px; padding: 28px 26px;
+    transition: transform .25s var(--ease, ease), box-shadow .25s ease;
+  }
+  .landing-duo-kartu:last-child { background: #fff1ea; border-color: #ffd9cc; }
+  .landing-duo-kartu:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(18,183,106,.16); }
+  .landing-duo-kartu h3 { margin: 12px 0 10px; font-size: 21px; letter-spacing: -.01em; }
+  .landing-duo-kartu p { margin: 0; line-height: 1.65; color: var(--abu, #4b5563); }
