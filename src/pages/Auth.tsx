@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { LOGO_BALIKCUAN } from '../logo';
+import { VERSI_LEGAL } from '../legalVersion';
 import { supabase } from '../supabaseClient';
 import { PromoKomisi } from '../components/ui';
 
@@ -65,7 +66,12 @@ export default function Auth({ modeAwal = 'masuk' }: { modeAwal?: Mode }) {
           password: sandi,
           options: {
             emailRedirectTo: alamatHalamanIni(),
-            data: { display_name: nama.trim() },
+            data: {
+              display_name: nama.trim(),
+              // Bukti persetujuan legal: kapan dicentang + versi dokumennya.
+              terms_accepted_at: new Date().toISOString(),
+              terms_version: VERSI_LEGAL,
+            },
           },
         });
         if (error) throw error;
@@ -139,10 +145,10 @@ export default function Auth({ modeAwal = 'masuk' }: { modeAwal?: Mode }) {
                   type="password"
                   value={sandi}
                   onChange={(e) => setSandi(e.target.value)}
-                  placeholder="Minimal 6 karakter"
+                  placeholder="Minimal 10 karakter"
                   autoComplete={mode === 'daftar' ? 'new-password' : 'current-password'}
                   required
-                  minLength={6}
+                  minLength={10}
                 />
               </label>
             )}

@@ -32,16 +32,10 @@ export default function Dompet({ ctx }: { ctx: Ctx }) {
       return;
     }
     setSibuk(true);
-    const { error } = await supabase.from('payouts').insert({
-      user_id: profile.id,
-      amount: nilai,
-      method: profile.payout_method,
-      destination_number: profile.payout_number,
-      destination_name: profile.payout_name,
-    });
+    const { data, error } = await supabase.rpc('ajukan_payout', { p_amount: nilai });
     setSibuk(false);
-    if (error) {
-      setError('Pengajuan gagal terkirim. Coba lagi ya.');
+    if (error || !data?.ok) {
+      setError(data?.pesan ?? 'Pengajuan gagal terkirim. Coba lagi ya.');
       return;
     }
     setJumlah('');
