@@ -1,4 +1,5 @@
 import { LOGO_BALIKCUAN } from '../logo';
+import { VERSI_LEGAL } from '../legalVersion';
 
 const TANGGAL = '15 Desember 2026';
 
@@ -10,7 +11,7 @@ function Kerangka({ judul, children }: { judul: string; children: React.ReactNod
           <div className="logo"><img src={LOGO_BALIKCUAN} alt="" className="logo-img" />Balik<span>Cuan</span></div>
         </div>
         <h2 style={{ marginBottom: 4 }}>{judul}</h2>
-        <p className="lembut" style={{ marginBottom: 18 }}>Berlaku sejak {TANGGAL} · balikcuan.my.id</p>
+        <p className="lembut" style={{ marginBottom: 18 }}>Berlaku sejak {TANGGAL} (versi {VERSI_LEGAL}) · balikcuan.my.id</p>
         <div className="legal-isi">{children}</div>
         <p style={{ marginTop: 24 }}>
           <a href="/">← Kembali ke Beranda</a>
@@ -57,7 +58,7 @@ export function Privasi() {
   return (
     <Kerangka judul="Kebijakan Privasi">
       <h3>1. Data yang kami kumpulkan</h3>
-      <p>Saat mendaftar dan menggunakan BalikCuan, kami mengumpulkan: alamat email, nama tampilan, nomor WhatsApp (bila diisi), serta data penarikan berupa metode pembayaran (ShopeePay/rekening bank), nomor tujuan, dan nama pemilik. Kami juga mencatat link yang kamu buat, serta data klik dan order yang terhubung ke ID pengguna kamu sebagaimana dilaporkan oleh Shopee (tanpa identitas pembeli).</p>
+      <p>Saat mendaftar dan menggunakan BalikCuan, kami mengumpulkan: alamat email, nama tampilan, nomor WhatsApp (bila diisi), serta data penarikan berupa metode pembayaran (ShopeePay/rekening bank), nomor tujuan, dan nama pemilik. Kami juga mencatat link yang kamu buat, serta data klik dan order yang terhubung ke ID pengguna kamu sebagaimana dilaporkan oleh Shopee (tanpa identitas pembeli). Kami juga mencatat waktu dan versi Syarat &amp; Ketentuan serta Kebijakan Privasi yang kamu setujui saat mendaftar, sebagai bukti persetujuan.</p>
       <p>Kami <strong>tidak</strong> mengumpulkan kata sandi Shopee kamu, dan kami tidak pernah meminta KTP, NPWP, atau dokumen identitas melalui BalikCuan.</p>
 
       <h3>2. Penggunaan data</h3>
