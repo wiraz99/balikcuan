@@ -419,3 +419,6 @@ a:hover { text-decoration: underline; }
 
 .cek-komisi { background: #fff7f2; border: 1px solid #ffd9cc; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
 .oranye { color: var(--oranye); }
+
+.verdict-ya { background:#e7f8ef; border:1px solid #bfe9d2; border-radius:12px; padding:10px 14px; margin:0 0 12px; }
+.verdict-tidak { background:#fdecec; border:1px solid #f5c2c2; border-radius:12px; padding:10px 14px; margin:0 0 4px; }
