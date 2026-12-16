@@ -2,9 +2,10 @@ import { useState, type FormEvent } from 'react';
 import type { Ctx } from '../context';
 import type { AffiliateLink } from '../types';
 import { buatLinkBaru } from '../buatLink';
-import { formatRp } from '../utils';
+import { formatRp, parseUrlShopee } from '../utils';
 import { Card, ProgressPenarikan, PromoKomisi, TombolBuka, TombolSalin } from '../components/ui';
 import LinkRow from '../components/LinkRow';
+import CekKomisi from '../components/CekKomisi';
 
 export default function Beranda({ ctx }: { ctx: Ctx }) {
   const { profile, settings, links, wallet } = ctx;
@@ -58,6 +59,9 @@ export default function Beranda({ ctx }: { ctx: Ctx }) {
               required
             />
           </label>
+          {url.trim() !== '' && parseUrlShopee(url) && (
+            <CekKomisi userSharePercent={settings.userSharePercent} />
+          )}
           {error && <div className="pesan-error">{error}</div>}
           <button type="submit" className="btn btn-primary btn-block" disabled={sibuk}>
             {sibuk ? 'Membuat link…' : 'Buat Link'}
