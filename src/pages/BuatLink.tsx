@@ -65,7 +65,7 @@ export default function BuatLink({ ctx }: { ctx: Ctx }) {
           )}
 
           {terdeteksi && (
-            <CekKomisi userSharePercent={settings.userSharePercent} />
+            <CekKomisi userSharePercent={settings.userSharePercent} teksAwal={url} />
           )}
           <details className="lanjutan">
             <summary>Opsi lanjutan ▾</summary>

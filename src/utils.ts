@@ -144,7 +144,8 @@ const SHOPEE_HOSTS = [
 ];
 
 export function parseUrlShopee(raw: string): URL | null {
-  const teks = raw.trim();
+  const cocok = raw.match(/https?:\/\/[^\s]+/);
+  const teks = (cocok ? cocok[0] : raw).trim().replace(/[),.]+$/, '');
   if (!teks) return null;
   try {
     const u = new URL(teks.startsWith('http') ? teks : 'https://' + teks);

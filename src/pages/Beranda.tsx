@@ -60,7 +60,7 @@ export default function Beranda({ ctx }: { ctx: Ctx }) {
             />
           </label>
           {url.trim() !== '' && parseUrlShopee(url) && (
-            <CekKomisi userSharePercent={settings.userSharePercent} />
+            <CekKomisi userSharePercent={settings.userSharePercent} teksAwal={url} />
           )}
           {error && <div className="pesan-error">{error}</div>}
           <button type="submit" className="btn btn-primary btn-block" disabled={sibuk}>

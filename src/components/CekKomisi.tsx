@@ -1,67 +1,156 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { formatRp } from '../utils';
 
-export default function CekKomisi({ userSharePercent }: { userSharePercent: number }) {
+type Badge = 'belum' | 'mall' | 'starplus' | 'star' | 'supermarket' | 'biasa';
+
+const PILIHAN_BADGE: { nilai: Badge; label: string }[] = [
+  { nilai: 'mall', label: 'ShopeeMall' },
+  { nilai: 'starplus', label: 'Star+' },
+  { nilai: 'star', label: 'Star Seller' },
+  { nilai: 'supermarket', label: 'Supermarket' },
+  { nilai: 'biasa', label: 'Tidak ada badge' },
+];
+
+const KATA_ELEKTRONIK =
+  /\b(hp|handphone|smartphone|iphone|samsung|xiaomi|oppo|vivo|realme|infinix|laptop|notebook|komputer|pc|monitor|keyboard|mouse|headset|earphone|earbuds|tws|speaker|kamera|camera|drone|tablet|ipad|charger|powerbank|smartwatch|tv|televisi|kulkas|mesin cuci|ac|dispenser|microwave|blender|rice cooker|kipas angin|setrika|vacuum|printer|router|modem|ssd|hdd|ram|flashdisk|memory card|kabel data|adaptor)\b/i;
+
+function bacaTeksShare(teks: string): { harga: number; nama: string; elektronik: boolean } {
+  const cocokHarga = teks.match(/seharga\s*Rp\s?([\d.]+)/i) || teks.match(/Rp\s?([\d]{1,3}(?:\.\d{3})+)/);
+  const harga = cocokHarga ? Number(cocokHarga[1].replace(/\./g, '')) : 0;
+  const cocokNama = teks.match(/Cek\s+(.+?)\s+seharga/i);
+  const nama = cocokNama ? cocokNama[1].trim() : '';
+  return { harga, nama, elektronik: KATA_ELEKTRONIK.test(nama || teks) };
+}
+
+export default function CekKomisi({
+  userSharePercent,
+  teksAwal,
+}: {
+  userSharePercent: number;
+  teksAwal: string;
+}) {
   const [harga, setHarga] = useState('');
   const [persenXtra, setPersenXtra] = useState(0);
   const [elektronik, setElektronik] = useState(false);
-  const [badge, setBadge] = useState<'belum' | 'mall' | 'starplus' | 'star' | 'supermarket' | 'biasa'>('belum');
+  const [badge, setBadge] = useState<Badge>('belum');
   const [adaXtra, setAdaXtra] = useState<'belum' | 'ya' | 'tidak'>('belum');
+  const [namaProduk, setNamaProduk] = useState('');
+  const [hargaOtomatis, setHargaOtomatis] = useState(false);
+  const teksTerakhir = useRef('');
+
+  useEffect(() => {
+    if (teksAwal === teksTerakhir.current) return;
+    teksTerakhir.current = teksAwal;
+    const hasil = bacaTeksShare(teksAwal);
+    if (hasil.harga > 0) {
+      setHarga(String(hasil.harga));
+      setHargaOtomatis(true);
+    }
+    if (hasil.nama) {
+      setNamaProduk(hasil.nama);
+      setElektronik(hasil.elektronik);
+    }
+  }, [teksAwal]);
+
   const layakKomisi = badge !== 'belum' && badge !== 'biasa';
   const hargaNum = Number(harga.replace(/[^\d]/g, ''));
-  const komisiDasar = Math.min(hargaNum * (elektronik ? 0.5 : 1.5) / 100, 10000);
-  const estimasiTotal = komisiDasar + hargaNum * persenXtra / 100;
+  const komisiDasar = Math.min((hargaNum * (elektronik ? 0.5 : 1.5)) / 100, 10000);
+  const estimasiTotal = komisiDasar + (hargaNum * persenXtra) / 100;
   const setelahBiaya = (n: number) => n - Math.min(n * 0.005, 20000);
-  const jatahDasar = setelahBiaya(komisiDasar) * userSharePercent / 100;
-  const jatahTotal = setelahBiaya(estimasiTotal) * userSharePercent / 100;
+  const jatahDasar = (setelahBiaya(komisiDasar) * userSharePercent) / 100;
+  const jatahTotal = (setelahBiaya(estimasiTotal) * userSharePercent) / 100;
+
   return (
     <div className="cek-komisi">
       <p className="tebal" style={{ margin: '0 0 4px' }}>💰 Cek komisi link ini</p>
-      <p className="caption" style={{ margin: '0 0 12px' }}>Jawab 3 hal yang terlihat di halaman produk Shopee-nya:</p>
-      <label className="field" style={{ marginBottom: 10 }}>
-        <span>1. Badge toko di halaman produk</span>
-        <select value={badge} onChange={(e) => setBadge(e.target.value as typeof badge)}>
-          <option value="belum">— Pilih badge toko —</option>
-          <option value="mall">ShopeeMall</option>
-          <option value="starplus">Star+</option>
-          <option value="star">Star Seller</option>
-          <option value="supermarket">Shopee Supermarket</option>
-          <option value="biasa">Tidak ada badge / toko biasa</option>
-        </select>
-      </label>
+      {namaProduk && (
+        <p className="caption" style={{ margin: '0 0 8px' }}>
+          Produk terbaca: <strong>{namaProduk}</strong>
+          {hargaOtomatis && hargaNum > 0 ? ` — ${formatRp(hargaNum)}` : ''}
+        </p>
+      )}
+      <p className="caption" style={{ margin: '0 0 8px' }}>
+        1. Ketuk badge toko yang terlihat di halaman produk:
+      </p>
+      <div className="chip-row" style={{ marginBottom: 10 }}>
+        {PILIHAN_BADGE.map((p) => (
+          <button
+            key={p.nilai}
+            type="button"
+            className={`chip${badge === p.nilai ? ' aktif' : ''}`}
+            onClick={() => setBadge(p.nilai)}
+          >
+            {p.label}
+          </button>
+        ))}
+      </div>
       {badge === 'biasa' && (
-        <p className="verdict-tidak">❌ Kemungkinan besar link ini <strong>TIDAK memberi komisi</strong>. Menurut aturan Shopee, komisi hanya untuk produk non-digital dari toko Mall, Star+, Star, atau Supermarket. Link-nya tetap bisa dibuat, tapi jangan berharap kembalian dari produk ini.</p>
+        <p className="verdict-tidak">
+          ❌ Kemungkinan besar link ini <strong>TIDAK memberi komisi</strong>. Menurut aturan
+          Shopee, komisi hanya untuk produk non-digital dari toko Mall, Star+, Star, atau
+          Supermarket. Link-nya tetap bisa dibuat, tapi jangan berharap kembalian dari produk ini.
+        </p>
       )}
       {layakKomisi && (
         <>
-          <p className="verdict-ya">✅ Link ini <strong>berpotensi memberi komisi</strong> — tokonya memenuhi syarat Shopee.</p>
-          <label className="field" style={{ marginBottom: 10 }}>
-            <span>2. Ada tanda Komisi XTRA di produknya?</span>
-            <select value={adaXtra} onChange={(e) => setAdaXtra(e.target.value as typeof adaXtra)}>
-              <option value="belum">— Pilih —</option>
-              <option value="ya">Ya, ada tanda Komisi XTRA</option>
-              <option value="tidak">Tidak ada</option>
-            </select>
-          </label>
+          <p className="verdict-ya">
+            ✅ Link ini <strong>berpotensi memberi komisi</strong> — tokonya memenuhi syarat Shopee.
+          </p>
+          <p className="caption" style={{ margin: '0 0 8px' }}>
+            2. Ada tanda Komisi XTRA di produknya?
+          </p>
+          <div className="chip-row" style={{ marginBottom: 10 }}>
+            <button
+              type="button"
+              className={`chip${adaXtra === 'ya' ? ' aktif' : ''}`}
+              onClick={() => setAdaXtra('ya')}
+            >
+              Ada XTRA
+            </button>
+            <button
+              type="button"
+              className={`chip${adaXtra === 'tidak' ? ' aktif' : ''}`}
+              onClick={() => setAdaXtra('tidak')}
+            >
+              Tidak ada
+            </button>
+          </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <label className="field" style={{ flex: '1 1 160px', marginBottom: 8 }}>
-              <span>3. Harga produk (Rp)</span>
-              <input type="text" inputMode="numeric" value={harga}
-                onChange={(e) => setHarga(e.target.value)} placeholder="Contoh: 150000" />
+            <label className="field" style={{ flex: '1 1 150px', marginBottom: 8 }}>
+              <span>3. Harga produk (Rp){hargaOtomatis ? ' — terisi otomatis' : ''}</span>
+              <input
+                type="text"
+                inputMode="numeric"
+                value={harga}
+                onChange={(e) => {
+                  setHarga(e.target.value);
+                  setHargaOtomatis(false);
+                }}
+                placeholder="Contoh: 150000"
+              />
             </label>
             <label className="field" style={{ flex: '1 1 140px', marginBottom: 8 }}>
-              <span>Kategori produk</span>
-              <select value={elektronik ? 'elektronik' : 'umum'} onChange={(e) => setElektronik(e.target.value === 'elektronik')}>
+              <span>Kategori</span>
+              <select
+                value={elektronik ? 'elektronik' : 'umum'}
+                onChange={(e) => setElektronik(e.target.value === 'elektronik')}
+              >
                 <option value="umum">Umum (dasar 1,5%)</option>
                 <option value="elektronik">Elektronik/HP/fotografi (0,5%)</option>
               </select>
             </label>
             {adaXtra === 'ya' && (
-              <label className="field" style={{ flex: '1 1 140px', marginBottom: 8 }}>
-                <span>Persen XTRA (dari Rincian Komisi)</span>
-                <input type="number" min={0} max={50} step={0.5} value={persenXtra}
+              <label className="field" style={{ flex: '1 1 130px', marginBottom: 8 }}>
+                <span>Persen XTRA (opsional)</span>
+                <input
+                  type="number"
+                  min={0}
+                  max={50}
+                  step={0.5}
+                  value={persenXtra || ''}
                   onChange={(e) => setPersenXtra(Math.max(0, Number(e.target.value) || 0))}
-                  placeholder="Contoh: 8" />
+                  placeholder="dari Rincian Komisi"
+                />
               </label>
             )}
           </div>
@@ -69,16 +158,30 @@ export default function CekKomisi({ userSharePercent }: { userSharePercent: numb
             <p style={{ margin: 0 }}>
               Perkiraan jatah kamu ({userSharePercent}%) per penjualan:{' '}
               <strong className="oranye">{formatRp(jatahDasar)}</strong>
-              {adaXtra === 'ya' && persenXtra > 0 && <> sampai <strong className="oranye">{formatRp(jatahTotal)}</strong> (termasuk XTRA {persenXtra}%)</>}
-              {adaXtra === 'belum' && <> — bisa lebih besar kalau produknya ada Komisi XTRA</>}.
+              {adaXtra === 'ya' && persenXtra > 0 && (
+                <>
+                  {' '}
+                  sampai <strong className="oranye">{formatRp(jatahTotal)}</strong> (termasuk XTRA{' '}
+                  {persenXtra}%)
+                </>
+              )}
+              {adaXtra === 'ya' && persenXtra === 0 && (
+                <> — bisa lebih besar, tergantung persen XTRA tokonya</>
+              )}
+              {adaXtra === 'belum' && <> — bisa lebih besar kalau ada Komisi XTRA</>}.
             </p>
           ) : (
-            <p className="caption" style={{ margin: 0 }}>Isi harga produknya, perkiraan jatahmu langsung muncul di sini.</p>
+            <p className="caption" style={{ margin: 0 }}>
+              Isi harga produknya, perkiraan jatahmu langsung muncul. Tips: tempel teks bagikan
+              dari aplikasi Shopee, harganya terisi otomatis.
+            </p>
           )}
         </>
       )}
       <p className="caption" style={{ margin: '8px 0 0' }}>
-        Disclaimer: ini perkiraan berdasarkan skema resmi Shopee (komisi dasar 1,5%, elektronik 0,5%, maks. Rp10.000/pesanan, dikurangi biaya layanan 0,5%). Persen XTRA ditetapkan penjual dan bisa berubah. Angka final mengikuti validasi Shopee setelah pesanan selesai.
+        Disclaimer: ini perkiraan berdasarkan skema resmi Shopee (komisi dasar 1,5%, elektronik
+        0,5%, maks. Rp10.000/pesanan, dikurangi biaya layanan 0,5%). Persen XTRA ditetapkan
+        penjual dan bisa berubah. Angka final mengikuti validasi Shopee setelah pesanan selesai.
       </p>
     </div>
   );
