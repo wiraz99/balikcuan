@@ -54,11 +54,17 @@ export default function Beranda({ ctx }: { ctx: Ctx }) {
               type="text"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
-              placeholder="https://shopee.co.id/…"
+              placeholder="Link, atau teks bagikan dari aplikasi Shopee"
               inputMode="url"
               required
             />
           </label>
+          {url.trim() === '' && (
+            <p className="caption" style={{ marginTop: -6, marginBottom: 12 }}>
+              Tips: tempel teks bagikan dari aplikasi Shopee (Bagikan → Salin tautan), nama
+              produk dan harganya terbaca otomatis.
+            </p>
+          )}
           {url.trim() !== '' && parseUrlShopee(url) && (
             <CekKomisi userSharePercent={settings.userSharePercent} teksAwal={url} />
           )}

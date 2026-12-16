@@ -12,7 +12,7 @@ const PILIHAN_BADGE: { nilai: Badge; label: string }[] = [
 ];
 
 const KATA_ELEKTRONIK =
-  /\b(hp|handphone|smartphone|iphone|samsung|xiaomi|oppo|vivo|realme|infinix|laptop|notebook|komputer|pc|monitor|keyboard|mouse|headset|earphone|earbuds|tws|speaker|kamera|camera|drone|tablet|ipad|charger|powerbank|smartwatch|tv|televisi|kulkas|mesin cuci|ac|dispenser|microwave|blender|rice cooker|kipas angin|setrika|vacuum|printer|router|modem|ssd|hdd|ram|flashdisk|memory card|kabel data|adaptor)\b/i;
+  /\b(hp|handphone|smartphone|iphone|samsung|xiaomi|redmi|poco|oppo|vivo|iqoo|realme|infinix|tecno|itel|oneplus|huawei|honor|nokia|advan|pixel|airpods|apple watch|macbook|laptop|notebook|komputer|pc|monitor|keyboard|mouse|headset|earphone|earbuds|tws|speaker|kamera|camera|gopro|drone|tablet|ipad|charger|powerbank|smartwatch|tv|televisi|kulkas|mesin cuci|ac|dispenser|microwave|blender|rice cooker|kipas angin|setrika|vacuum|printer|router|modem|ssd|hdd|ram|flashdisk|memory card|microsd|micro sd|kartu memori|tempered|kabel data|adaptor|anker|ugreen|baseus|logitech|asus|acer|lenovo|canon|nikon|sony|dji)\b/i;
 
 function bacaTeksShare(teks: string): { harga: number; nama: string; elektronik: boolean } {
   const cocokHarga = teks.match(/seharga\s*Rp\s?([\d.]+)/i) || teks.match(/Rp\s?([\d]{1,3}(?:\.\d{3})+)/);
@@ -37,17 +37,39 @@ export default function CekKomisi({
   const [namaProduk, setNamaProduk] = useState('');
   const [hargaOtomatis, setHargaOtomatis] = useState(false);
   const teksTerakhir = useRef('');
+  const urlTerakhir = useRef('');
 
   useEffect(() => {
     if (teksAwal === teksTerakhir.current) return;
     teksTerakhir.current = teksAwal;
+    // Produk berganti (URL Shopee-nya beda dari sebelumnya): badge, XTRA,
+    // dan nama/harga produk lama tidak boleh ikut terbawa ke produk baru.
+    const urlBaru = teksAwal.match(/https?:\/\/[^\s]+/)?.[0] ?? '';
+    const gantiProduk =
+      urlBaru !== '' &&
+      urlTerakhir.current !== '' &&
+      urlBaru !== urlTerakhir.current &&
+      !urlBaru.startsWith(urlTerakhir.current) &&
+      !urlTerakhir.current.startsWith(urlBaru);
+    if (urlBaru) urlTerakhir.current = urlBaru;
+    if (gantiProduk) {
+      setBadge('belum');
+      setAdaXtra('belum');
+      setPersenXtra(0);
+    }
     const hasil = bacaTeksShare(teksAwal);
     if (hasil.harga > 0) {
       setHarga(String(hasil.harga));
       setHargaOtomatis(true);
+    } else if (gantiProduk) {
+      setHarga('');
+      setHargaOtomatis(false);
     }
     if (hasil.nama) {
       setNamaProduk(hasil.nama);
+      setElektronik(hasil.elektronik);
+    } else if (gantiProduk) {
+      setNamaProduk('');
       setElektronik(hasil.elektronik);
     }
   }, [teksAwal]);

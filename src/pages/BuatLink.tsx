@@ -51,7 +51,7 @@ export default function BuatLink({ ctx }: { ctx: Ctx }) {
               type="text"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
-              placeholder="https://shopee.co.id/…"
+              placeholder="Link, atau teks bagikan dari aplikasi Shopee"
               inputMode="url"
               required
             />
