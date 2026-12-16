@@ -1,7 +1,7 @@
 import { supabase } from './supabaseClient';
 import { ambilSettings } from './data';
 import type { AffiliateLink, AppSettings, Profile } from './types';
-import { buatLinkAffiliate, deteksiTipeLink, namaDariUrl, parseUrlShopee } from './utils';
+import { buatLinkAffiliate, deteksiTipeLink, namaDariTeksShare, namaDariUrl, parseUrlShopee } from './utils';
 
 /**
  * Buat link affiliate dari URL Shopee.
@@ -56,7 +56,7 @@ export async function buatLinkBaru(
       original_url: originalUrl,
       generated_url: generatedUrl,
       sub_ids: profile.sub_id,
-      product_name: namaDariUrl(u),
+      product_name: namaDariTeksShare(rawUrl) || namaDariUrl(u),
       campaign_code: label.trim() || null,
     })
     .select('*')

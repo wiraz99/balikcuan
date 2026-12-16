@@ -194,9 +194,15 @@ export function buatLinkAffiliate(originalUrl: string, affiliateId: string, subI
   );
 }
 
+export function namaDariTeksShare(teks: string): string | null {
+  const cocok = teks.match(/Cek\s+(.+?)\s+seharga/i);
+  return cocok ? cocok[1].trim().slice(0, 120) : null;
+}
+
 export function namaDariUrl(u: URL): string | null {
   const segmen = u.pathname.split('/').filter(Boolean);
   if (segmen.length === 0) return null;
+  if (['product', 'shop', 'm', 'search'].includes(segmen[0].toLowerCase())) return null;
   let slug = decodeURIComponent(segmen[0]);
   slug = slug.replace(/-i\.\d+\.\d+.*$/, '').replace(/[-_]+/g, ' ').trim();
   if (!slug || /^\d+$/.test(slug)) return null;
