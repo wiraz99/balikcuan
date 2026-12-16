@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import type { Ctx } from '../context';
 import type { AffiliateLink } from '../types';
 import { buatLinkBaru } from '../buatLink';
-import { LINK_TYPE_LABEL, parseUrlShopee, deteksiTipeLink } from '../utils';
+import { LINK_TYPE_LABEL, parseUrlShopee, deteksiTipeLink, formatRp } from '../utils';
 import { Card, PromoKomisi, TombolBuka, TombolSalin } from '../components/ui';
 import LinkRow from '../components/LinkRow';
 
@@ -13,6 +13,11 @@ export default function BuatLink({ ctx }: { ctx: Ctx }) {
   const [sibuk, setSibuk] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [hasil, setHasil] = useState<AffiliateLink | null>(null);
+  const [harga, setHarga] = useState('');
+  const [persenKomisi, setPersenKomisi] = useState(4);
+  const hargaNum = Number(harga.replace(/[^\d]/g, ''));
+  const estimasiTotal = hargaNum * persenKomisi / 100;
+  const estimasiKamu = estimasiTotal * settings.userSharePercent / 100;
 
   const terdeteksi = url.trim() ? parseUrlShopee(url) : null;
 
@@ -61,6 +66,41 @@ export default function BuatLink({ ctx }: { ctx: Ctx }) {
                 ? `Terdeteksi: link ${LINK_TYPE_LABEL[deteksiTipeLink(terdeteksi)]}`
                 : 'Link ini sepertinya bukan link Shopee.'}
             </p>
+          )}
+
+          {terdeteksi && (
+            <div className="cek-komisi">
+              <p className="tebal" style={{ margin: '0 0 8px' }}>💰 Cek estimasi komisi</p>
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                <label className="field" style={{ flex: '1 1 160px', marginBottom: 8 }}>
+                  <span>Harga produk (Rp)</span>
+                  <input type="text" inputMode="numeric" value={harga}
+                    onChange={(e) => setHarga(e.target.value)} placeholder="Contoh: 150000" />
+                </label>
+                <label className="field" style={{ flex: '1 1 140px', marginBottom: 8 }}>
+                  <span>Komisi Shopee</span>
+                  <select value={persenKomisi} onChange={(e) => setPersenKomisi(Number(e.target.value))}>
+                    <option value={2}>2% (umum)</option>
+                    <option value={3}>3%</option>
+                    <option value={4}>4% (maks. reguler)</option>
+                    <option value={5}>5% (+ XTRA)</option>
+                    <option value={8}>8% (+ XTRA)</option>
+                    <option value={10}>10% (+ XTRA besar)</option>
+                  </select>
+                </label>
+              </div>
+              {hargaNum > 0 ? (
+                <p style={{ margin: 0 }}>
+                  Estimasi komisi Shopee <strong>{formatRp(estimasiTotal)}</strong> → jatah kamu ({settings.userSharePercent}%) sekitar{' '}
+                  <strong className="oranye">{formatRp(estimasiKamu)}</strong> per penjualan.
+                </p>
+              ) : (
+                <p className="caption" style={{ margin: 0 }}>Isi harga produknya, estimasi komisimu langsung muncul di sini.</p>
+              )}
+              <p className="caption" style={{ margin: '6px 0 0' }}>
+                Estimasi saja ya — persen komisi tiap produk/toko berbeda (ada Komisi XTRA dari penjual), angka final mengikuti validasi Shopee.
+              </p>
+            </div>
           )}
           <details className="lanjutan">
             <summary>Opsi lanjutan ▾</summary>

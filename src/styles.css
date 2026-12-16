@@ -416,3 +416,6 @@ details.lanjutan summary {
 
 a { color: var(--oranye); font-weight: 600; }
 a:hover { text-decoration: underline; }
+
+.cek-komisi { background: #fff7f2; border: 1px solid #ffd9cc; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+.oranye { color: var(--oranye); }
