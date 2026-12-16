@@ -14,9 +14,11 @@ export default function BuatLink({ ctx }: { ctx: Ctx }) {
   const [error, setError] = useState<string | null>(null);
   const [hasil, setHasil] = useState<AffiliateLink | null>(null);
   const [harga, setHarga] = useState('');
-  const [persenKomisi, setPersenKomisi] = useState(4);
+  const [persenXtra, setPersenXtra] = useState(0);
+  const [elektronik, setElektronik] = useState(false);
   const hargaNum = Number(harga.replace(/[^\d]/g, ''));
-  const estimasiTotal = hargaNum * persenKomisi / 100;
+  const komisiDasar = Math.min(hargaNum * (elektronik ? 0.5 : 1.5) / 100, 10000);
+  const estimasiTotal = komisiDasar + hargaNum * persenXtra / 100;
   const estimasiKamu = estimasiTotal * settings.userSharePercent / 100;
 
   const terdeteksi = url.trim() ? parseUrlShopee(url) : null;
@@ -78,15 +80,17 @@ export default function BuatLink({ ctx }: { ctx: Ctx }) {
                     onChange={(e) => setHarga(e.target.value)} placeholder="Contoh: 150000" />
                 </label>
                 <label className="field" style={{ flex: '1 1 140px', marginBottom: 8 }}>
-                  <span>Komisi Shopee</span>
-                  <select value={persenKomisi} onChange={(e) => setPersenKomisi(Number(e.target.value))}>
-                    <option value={2}>2% (umum)</option>
-                    <option value={3}>3%</option>
-                    <option value={4}>4% (maks. reguler)</option>
-                    <option value={5}>5% (+ XTRA)</option>
-                    <option value={8}>8% (+ XTRA)</option>
-                    <option value={10}>10% (+ XTRA besar)</option>
+                  <span>Kategori produk</span>
+                  <select value={elektronik ? 'elektronik' : 'umum'} onChange={(e) => setElektronik(e.target.value === 'elektronik')}>
+                    <option value="umum">Umum (komisi dasar 1,5%)</option>
+                    <option value="elektronik">Elektronik/HP/fotografi (0,5%)</option>
                   </select>
+                </label>
+                <label className="field" style={{ flex: '1 1 140px', marginBottom: 8 }}>
+                  <span>Komisi XTRA toko (%)</span>
+                  <input type="number" min={0} max={50} step={0.5} value={persenXtra}
+                    onChange={(e) => setPersenXtra(Math.max(0, Number(e.target.value) || 0))}
+                    placeholder="0 bila tidak ada" />
                 </label>
               </div>
               {hargaNum > 0 ? (
@@ -98,7 +102,7 @@ export default function BuatLink({ ctx }: { ctx: Ctx }) {
                 <p className="caption" style={{ margin: 0 }}>Isi harga produknya, estimasi komisimu langsung muncul di sini.</p>
               )}
               <p className="caption" style={{ margin: '6px 0 0' }}>
-                Estimasi saja ya — persen komisi tiap produk/toko berbeda (ada Komisi XTRA dari penjual), angka final mengikuti validasi Shopee.
+                Skema resmi Shopee: komisi dasar 1,5% (elektronik 0,5%), maksimal Rp10.000/pesanan, ditambah Komisi XTRA dari toko bila ada (cek tanda XTRA di halaman produk). ⚠️ Hanya produk ShopeeMall, Star, Star+, dan Supermarket yang memberi komisi — produk toko biasa & produk digital komisinya Rp0. Angka final mengikuti validasi Shopee.
               </p>
             </div>
           )}
